@@ -1,0 +1,22 @@
+# Caddyfile - Proxy inverso con HTTPS automático Let's Encrypt para DESA
+# Configurable mediante la variable DOMINIO_API en tu .env (ej. api.desa.ec o midominio.duckdns.org)
+
+{$DOMINIO_API:api.desa.ec} {
+    encode gzip zstd
+
+    # Cabeceras de seguridad HTTP
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy strict-origin-when-cross-origin
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    }
+
+    # Reverse proxy directo hacia el servicio bot en el puerto interno 8000
+    reverse_proxy bot:8000 {
+        header_up Host {host}
+        header_up X-Real-IP {remote}
+        header_up X-Forwarded-For {remote}
+        header_up X-Forwarded-Proto {scheme}
+    }
+}

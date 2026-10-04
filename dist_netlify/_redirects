@@ -1,0 +1,11 @@
+# Proxy inverso para API del bot hacia el servidor de producción (Oracle Cloud / DuckDNS)
+/api/*  https://empresapatito.duckdns.org/api/:splat  200
+
+# Redirecciones
+/auratech-web.html  /  301
+/auratech-web       /  301
+/disa-web.html      /  301
+/disa-web           /  301
+/desa-web.html      /  301
+/desa-web           /  301
+
