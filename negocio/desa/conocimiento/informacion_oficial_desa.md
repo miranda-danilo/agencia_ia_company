@@ -1,4 +1,4 @@
-# Información Oficial y Tabla Canónica — DESA Tecnología e Innovación
+# Información Oficial y Tabla Canónica — DISA Tecnología e Innovación
 *Última actualización: 2026-09-30*
 *Fuente de la verdad única para la web, el módulo RAG y el bot conversacional.*
 
@@ -22,7 +22,7 @@
 
 ## 2. Política de Mensualidades y Mantenimiento
 
-* **Por qué el Plan de $49 NO tiene mensualidad:** El asistente nativo de Meta se aloja directamente en los servidores de WhatsApp Business, por lo que no consume infraestructura en la nube de DESA. Incluye configuración inicial, carga de catálogo y 15 días de garantía. Ajustes posteriores tras la garantía se cotizan puntualmente ($15 USD) o migrando al Plan Esencial.
+* **Por qué el Plan de $49 NO tiene mensualidad:** El asistente nativo de Meta se aloja directamente en los servidores de WhatsApp Business, por lo que no consume infraestructura en la nube de DISA. Incluye configuración inicial, carga de catálogo y 15 días de garantía. Ajustes posteriores tras la garantía se cotizan puntualmente ($15 USD) o migrando al Plan Esencial.
 * **Por qué los Planes Esencial ($79) y Profesional ($119) SÍ tienen mensualidad obligatoria:**  
   Estos agentes operan sobre servidores en la nube 24/7 dedicados, consumen modelos de lenguaje avanzados vía API, procesan flujos autónomos y requieren monitoreo continuo, copias de seguridad y calibración mensual de respuestas.
 * **Transparencia:** La mensualidad es obligatoria para garantizar la disponibilidad continua y soporte técnico de los agentes integrados. Sin contratos forzosos de permanencia: el cliente puede cancelar con 15 días de anticipación.
@@ -44,7 +44,7 @@
 
 ---
 
-## 5. Lo que DESA NO Hace
+## 5. Lo que DISA NO Hace
 
 * **NO** hacemos spam masivo ni envío de mensajes no solicitados en frío por WhatsApp (cuidamos tu número contra bloqueos de Meta).
 * **NO** vendemos bases de datos de números ni de correos electrónicos.
@@ -55,13 +55,13 @@
 
 ## 6. Canales de Contacto y Horarios
 
-* **Razón Social:** DESA — Tecnología e Innovación.
+* **Razón Social:** DISA — Tecnología e Innovación.
 * **Ubicación:** Ecuador (Manabí / Manta), operando proyectos a nivel nacional y regional.
 * **Horario de atención humana:** Lunes a Sábado de 09:00 a 18:00 (Zona Horaria Ecuador: `America/Guayaquil`).
 * **Horario del Agente de IA:** 24 horas al día, 7 días a la semana, los 365 días del año.
 * **Atención directa WhatsApp humano:**  
   - +593 98 146 2870 (Atención directa con uno de nuestros agentes)
-* **Correo de contacto:** `contacto@desa.ec`.
+* **Correo de contacto:** `contacto@disa.ec`.
 
 ---
 
@@ -94,5 +94,5 @@
 9. **¿Tienen algún combo o paquete con descuento?**
    * *Respuesta oficial:* Sí, contamos con el Combo Todo-en-Uno por $149 USD, que incluye una Landing Page Profesional ($99) y un Agente de IA Plan Esencial ($79), ahorrando $29 USD respecto a la contratación individual.
 
-10. **¿Cómo puedo agendar una cita o hablar con una persona de DESA?**
+10. **¿Cómo puedo agendar una cita o hablar con una persona de DISA?**
     * *Respuesta oficial:* Puedes agendar directamente tu diagnóstico gratis de 30 minutos con nuestro agente aquí mismo, o si prefieres hablar de inmediato con nuestro equipo humano, puedes escribirnos por WhatsApp al +593 98 146 2870 o al +593 97 889 5693 de lunes a sábado de 09:00 a 18:00.

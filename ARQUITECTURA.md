@@ -1,6 +1,6 @@
-# Documento de Arquitectura y Contratos de Interfaces — DESA Bot
+# Documento de Arquitectura y Contratos de Interfaces — DISA Bot
 
-Este documento define la estructura modular, las interfaces entre componentes y los contratos de datos del bot de **DESA — Tecnología e Innovación**.
+Este documento define la estructura modular, las interfaces entre componentes y los contratos de datos del bot de **DISA — Tecnología e Innovación**.
 
 ---
 

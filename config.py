@@ -1,5 +1,5 @@
 """
-Configuración global centralizada para DESA Bot.
+Configuración global centralizada para DISA Bot.
 Lee y valida variables de entorno mediante Pydantic Settings.
 Soporta proveedores: OpenAI, Google Gemini (AI Studio), Groq, OpenRouter.
 """
@@ -10,7 +10,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    APP_NAME: str = "DESA AI Bot API"
+    APP_NAME: str = "DISA AI Bot API"
     APP_ENV: str = "development"
     APP_DEBUG: bool = True
     HOST: str = "0.0.0.0"

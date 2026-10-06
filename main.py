@@ -1,5 +1,5 @@
 """
-Punto de entrada principal FastAPI para DESA AI Bot.
+Punto de entrada principal FastAPI para DISA AI Bot.
 """
 
 import sys

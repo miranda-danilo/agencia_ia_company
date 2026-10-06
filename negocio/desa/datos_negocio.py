@@ -1,12 +1,12 @@
 """
-Datos canónicos de DESA — Tecnología e Innovación.
+Datos canónicos de DISA — Tecnología e Innovación.
 """
 
 from typing import Any, Dict
 
 DATOS_NEGOCIO: Dict[str, Any] = {
-    "nombre_comercial": "DESA — Tecnología e Innovación",
-    "razon_social": "DESA — Tecnología e Innovación",
+    "nombre_comercial": "DISA — Tecnología e Innovación",
+    "razon_social": "DISA — Tecnología e Innovación",
     "ubicacion": "Ecuador (Manabí / Manta)",
     "zona_horaria": "America/Guayaquil",
     "horario_humano": "Lunes a Sábado de 09:00 a 18:00 (Ecuador)",
