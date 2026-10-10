@@ -1,10 +1,29 @@
-# Documento de Arquitectura y Contratos de Interfaces — DISA Bot
+# Documento de Arquitectura y Contratos de Interfaces — DISAFY
 
-Este documento define la estructura modular, las interfaces entre componentes y los contratos de datos del bot de **DISA — Tecnología e Innovación**.
+Este documento define la identidad, estructura modular, interfaces entre componentes y los contratos de datos de **DISAFY**.
 
 ---
 
-## 1. Diagrama Modular de Alto Nivel
+## SECCIÓN 01: ARQUITECTURA E IDENTIDAD DE MARCA
+
+### 1.1. ADN y Significado de la Marca
+* **Nombre:** DISAFY
+* **Desglose del Acrónimo:**
+  - **D:** Desarrollo Web
+  - **I:** Inteligencia Artificial
+  - **S:** Software
+  - **A:** Automatizaciones
+  - **-FY:** Sufijo de acción y transformación digital (estándar SaaS internacional).
+* **Concepto Visual:** Transformación digital, aceleración, inteligencia y código estructurado.
+
+### 1.2. Dominio y Canales Oficiales
+* **Dominio Principal:** `disafy.com` (proyección e infraestructura internacional).
+* **Redes Sociales:** `@disafy.ec` (cercanía y presencia comercial local en Ecuador).
+* **Correo Oficial:** `contacto@disafy.com`
+
+---
+
+## 2. Diagrama Modular de Alto Nivel
 
 ```mermaid
 graph TD
@@ -20,10 +39,10 @@ graph TD
 
 ---
 
-## 2. Estructura de Directorios
+## 3. Estructura de Directorios
 
 ```text
-website/
+disafy/
 ├── .env.example              # Plantilla documentada de variables de entorno
 ├── .env                      # Variables de entorno locales (ignorado por Git)
 ├── .gitignore                # Reglas de exclusión de Git
@@ -38,7 +57,7 @@ website/
 │
 ├── negocio/                  # Configuración específica por negocio
 │   └── desa/
-│       ├── datos_negocio.py  # Datos canónicos (horarios, teléfonos, tarifas)
+│       ├── datos_negocio.py  # Datos canónicos (horarios, teléfonos, tarifas e identidad DISAFY)
 │       └── conocimiento/     # Markdown con la verdad oficial para el RAG
 │           └── informacion_oficial_desa.md
 │
@@ -50,9 +69,9 @@ website/
 
 ---
 
-## 3. Contratos de Interfaces
+## 4. Contratos de Interfaces
 
-### 3.1. Contrato del Orquestador (`procesar_mensaje`)
+### 4.1. Contrato del Orquestador (`procesar_mensaje`)
 ```python
 async def procesar_mensaje(
     canal: str,           # "web" | "whatsapp"
@@ -71,7 +90,7 @@ async def procesar_mensaje(
     pass
 ```
 
-### 3.2. Contrato del RAG (`consultar_conocimiento`)
+### 4.2. Contrato del RAG (`consultar_conocimiento`)
 ```python
 def consultar_conocimiento(
     pregunta: str,
@@ -89,7 +108,7 @@ def consultar_conocimiento(
     pass
 ```
 
-### 3.3. Contrato del Validador de Cifras
+### 4.3. Contrato del Validador de Cifras
 ```python
 def validar_cifras_en_respuesta(
     texto_respuesta: str,

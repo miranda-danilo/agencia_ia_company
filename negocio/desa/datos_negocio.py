@@ -1,18 +1,28 @@
 """
-Datos canónicos de DISA — Tecnología e Innovación.
+Datos canónicos de DISAFY — Desarrollo Web, Inteligencia Artificial, Software & Automatizaciones.
 """
 
 from typing import Any, Dict
 
 DATOS_NEGOCIO: Dict[str, Any] = {
-    "nombre_comercial": "DISA — Tecnología e Innovación",
-    "razon_social": "DISA — Tecnología e Innovación",
+    "nombre_comercial": "DISAFY",
+    "razon_social": "DISAFY — Desarrollo Web, IA, Software & Automatizaciones",
+    "dominio_principal": "disafy.com",
+    "redes_sociales": "@disafy.ec",
+    "acronimo": {
+        "D": "Desarrollo Web",
+        "I": "Inteligencia Artificial",
+        "S": "Software",
+        "A": "Automatizaciones",
+        "-FY": "Sufijo de acción y transformación digital (estándar SaaS internacional)",
+    },
+    "concepto_visual": "Transformación digital, aceleración, inteligencia y código estructurado",
     "ubicacion": "Ecuador (Manabí / Manta)",
     "zona_horaria": "America/Guayaquil",
     "horario_humano": "Lunes a Sábado de 09:00 a 18:00 (Ecuador)",
     "horario_bot": "24/7 los 365 días del año",
     "duracion_diagnostico_minutos": 30,
-    "correo_contacto": "jeremycanarte70@gmail.com",
+    "correo_contacto": "contacto@disafy.com",
     "telefonos": {
         "principal": {
             "nombre": "Uno de nuestros agentes",

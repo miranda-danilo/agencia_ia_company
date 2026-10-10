@@ -10,7 +10,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    APP_NAME: str = "DISA AI Bot API"
+    APP_NAME: str = "DISAFY AI Bot API"
     APP_ENV: str = "development"
     APP_DEBUG: bool = True
     HOST: str = "0.0.0.0"
