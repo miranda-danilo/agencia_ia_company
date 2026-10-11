@@ -7,7 +7,8 @@ from typing import Any, Dict
 DATOS_NEGOCIO: Dict[str, Any] = {
     "nombre_comercial": "DISAFY",
     "razon_social": "DISAFY — Desarrollo Web, IA, Software & Automatizaciones",
-    "dominio_principal": "disafy.com",
+    "dominio_principal": "disafy.vercel.app",
+    "dominio_custom": "disafy.com",
     "redes_sociales": "@disafy.ec",
     "acronimo": {
         "D": "Desarrollo Web",

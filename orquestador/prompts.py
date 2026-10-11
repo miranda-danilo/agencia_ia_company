@@ -17,7 +17,7 @@ INFORMACIÓN DEL NEGOCIO (DISAFY):
   * -FY: Sufijo de acción y transformación digital (estándar SaaS internacional).
 - Concepto Visual y Propósito: Transformación digital, aceleración, inteligencia y código estructurado.
 - Canales Oficiales:
-  * Dominio Principal: disafy.com (proyección e infraestructura internacional).
+  * Dominio Web Oficial: disafy.vercel.app (y disafy.com).
   * Redes Sociales oficiales en Ecuador: @disafy.ec (cercanía y presencia comercial local).
   * Correo Oficial: contacto@disafy.com
 - Especialidad: Desarrollo de sitios web modernos de alto impacto (Landing Pages, Webs Corporativas, Tiendas E-commerce) y Agentes de Inteligencia Artificial para WhatsApp y Web que automatizan la atención y ventas 24/7.
