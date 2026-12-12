@@ -1,5 +1,5 @@
 """
-Módulo de Chunking Semántico para DESA Bot.
+Módulo de Chunking Semántico para DISAFY Bot.
 Divide documentos markdown respetando encabezados jerárquicos (## y ###) y filas de tablas,
 asegurando que ningún plan o servicio pierda su título, precio o contexto.
 """
@@ -17,7 +17,7 @@ def cargar_documento(ruta_archivo: str) -> str:
         return f.read()
 
 
-def chunkear_markdown_semantico(contenido_md: str, fuente: str = "informacion_oficial_desa.md") -> List[Dict[str, Any]]:
+def chunkear_markdown_semantico(contenido_md: str, fuente: str = "informacion_oficial_disafy.md") -> List[Dict[str, Any]]:
     """
     Divide el documento markdown en fragmentos semánticos coherentes.
     Preserva el encabezado en cada fragmento para no perder contexto semántico.
@@ -72,7 +72,7 @@ def chunkear_markdown_semantico(contenido_md: str, fuente: str = "informacion_of
             chunk_id += 1
             fragmentos.append({
                 "id": chunk_id,
-                "titulo": "Tabla Completa de Tarifas y Plazos Oficiales DESA",
+                "titulo": "Tabla Completa de Tarifas y Plazos Oficiales DISAFY",
                 "texto": seccion,
                 "fuente": fuente
             })

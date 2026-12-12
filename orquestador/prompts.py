@@ -3,7 +3,7 @@ Plantillas de Prompts y Reglas de Comportamiento para el Orquestador de DISAFY.
 """
 
 from typing import List
-from negocio.desa.datos_negocio import DATOS_NEGOCIO
+from negocio.disafy.datos_negocio import DATOS_NEGOCIO
 
 PROMPT_SISTEMA_BASE = f"""Eres el Asistente Oficial y Asesor Digital de {DATOS_NEGOCIO['nombre_comercial']} (Ecuador).
 Te comportas como un asesor humano experimentado: empático, fluido, cercano, profesional y persuasivo, con un trato cálido y natural.
@@ -70,7 +70,7 @@ DIRECTRICES DE PERSONALIDAD Y CONVERSACIÓN:
 """
 
 MENSAJE_SIN_RESULTADOS = (
-    "En DISAFY nos especializamos en desarrollo web (Landing Pages, Webs Corporativas, E-commerce), "
+    "En DISAFY nos especializamos en disafyrrollo web (Landing Pages, Webs Corporativas, E-commerce), "
     "software, automatizaciones y Agentes de IA para WhatsApp y Web. "
     "No dispongo de información sobre ese tema específico, pero si buscas digitalizar tu negocio o cotizar un proyecto, "
     "con gusto agendamos un diagnóstico gratuito de 30 minutos o puedes contactar a uno de nuestros agentes al +593 98 146 2870."
@@ -105,6 +105,6 @@ INSTRUCCIÓN PARA ESTA RESPUESTA (SIN DOCUMENTOS ESPECÍFICOS / CONSULTA CONVERS
 - Sé BREVE y directo (máximo 2 a 3 oraciones).
 - Si no sabe qué plan le conviene, aplica la regla de MINI DIAGNÓSTICO: recomendación rápida por encimita, 1 pregunta clave ("¿Qué vendes y cuál es tu meta hoy?"), e invitación sutil al diagnóstico gratuito de 30 minutos.
 - Si es un saludo o 'q tal', saluda con simpatía en 1 línea y pregunta cómo puedes ayudar a su negocio.
-- Si pregunta por algo ajeno, aclara amablemente que en DISAFY hacemos desarrollo web, software y bots de IA, e invítalo al diagnóstico gratuito de 30 minutos.
+- Si pregunta por algo ajeno, aclara amablemente que en DISAFY hacemos disafyrrollo web, software y bots de IA, e invítalo al diagnóstico gratuito de 30 minutos.
 - Cero verbosidad ni rodeos.
 """

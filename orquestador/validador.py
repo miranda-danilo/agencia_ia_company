@@ -1,5 +1,5 @@
 """
-Validador Determinista de Cifras para DESA Bot.
+Validador Determinista de Cifras para DISAFY Bot.
 Escanea la respuesta del modelo y verifica que CADA precio ($XX) o plazo (XX días)
 exista exactamente en los fragmentos del RAG antes de entregar el mensaje al usuario.
 Si el modelo alucina una cifra no autorizada, la respuesta se bloquea y se reemplaza por una segura.
@@ -27,7 +27,7 @@ def extraer_precios(texto: str) -> List[str]:
     return [c.strip() for c in coincidencias]
 
 
-PLAZOS_CANONICOS_DESA = {
+PLAZOS_CANONICOS_DISAFY = {
     "5", "5 a 7", "14 a 21", "15", "15 a 30", "21 a 30", "30"
 }
 
@@ -44,7 +44,7 @@ def extraer_plazos(texto: str) -> List[str]:
     return plazos_norm
 
 
-PRECIOS_CANONICOS_DESA = {
+PRECIOS_CANONICOS_DISAFY = {
     "49", "79", "119", "99", "220", "390", "449", "149",  # Implementaciones oficiales
     "15", "25", "35", "50"  # Mantenimientos oficiales
 }
@@ -56,14 +56,14 @@ def validar_cifras_en_respuesta(
 ) -> Tuple[bool, str]:
     """
     Verifica que las cifras de precio y plazo generadas por el LLM existan textualmente en el RAG
-    o correspondan estrictamente a los precios oficiales de DESA.
+    o correspondan estrictamente a los precios oficiales de DISAFY.
     Retorna: (es_valido: bool, texto_resultado: str)
     """
     if not fragmentos_rag:
         # En consultas abiertas o mini diagnóstico sin RAG, si menciona precios deben ser 100% oficiales
         precios_mencionados = extraer_precios(texto_respuesta)
         for p in precios_mencionados:
-            if p not in PRECIOS_CANONICOS_DESA:
+            if p not in PRECIOS_CANONICOS_DISAFY:
                 return False, RESPUESTA_SEGURA_FALLBACK
         return True, texto_respuesta
 
@@ -71,16 +71,16 @@ def validar_cifras_en_respuesta(
     precios_rag = set(extraer_precios(texto_rag_unificado))
     plazos_rag = set(extraer_plazos(texto_rag_unificado))
 
-    # Verificar precios: deben estar en el RAG o ser una tarifa oficial canónica de DESA
+    # Verificar precios: deben estar en el RAG o ser una tarifa oficial canónica de DISAFY
     precios_respuesta = extraer_precios(texto_respuesta)
     for precio in precios_respuesta:
-        if precio not in precios_rag and f"${precio}" not in texto_rag_unificado and precio not in PRECIOS_CANONICOS_DESA:
+        if precio not in precios_rag and f"${precio}" not in texto_rag_unificado and precio not in PRECIOS_CANONICOS_DISAFY:
             return False, RESPUESTA_SEGURA_FALLBACK
 
-    # Verificar plazos: deben estar en el RAG o ser un plazo oficial canónico de DESA
+    # Verificar plazos: deben estar en el RAG o ser un plazo oficial canónico de DISAFY
     plazos_respuesta = extraer_plazos(texto_respuesta)
     for plazo in plazos_respuesta:
-        if plazo not in plazos_rag and f"{plazo} días" not in texto_rag_unificado and plazo not in PLAZOS_CANONICOS_DESA:
+        if plazo not in plazos_rag and f"{plazo} días" not in texto_rag_unificado and plazo not in PLAZOS_CANONICOS_DISAFY:
             # Permitir mención de 30 minutos de diagnóstico sin confundir con días
             if "minutos" in texto_respuesta and plazo in ("30",):
                 continue

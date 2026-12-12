@@ -1,7 +1,7 @@
-# Caddyfile - Proxy inverso con HTTPS automático Let's Encrypt para DESA
-# Configurable mediante la variable DOMINIO_API en tu .env (ej. api.desa.ec o midominio.duckdns.org)
+# Caddyfile - Proxy inverso con HTTPS automático Let's Encrypt para DISAFY
+# Configurable mediante la variable DOMINIO_API en tu .env (ej. api.disafy.ec o midominio.duckdns.org)
 
-{$DOMINIO_API:api.desa.ec} {
+{$DOMINIO_API:api.disafy.ec} {
     encode gzip zstd
 
     # Cabeceras de seguridad HTTP

@@ -1,5 +1,5 @@
 """
-Servicio unificado de RAG para DESA Bot.
+Servicio unificado de RAG para DISAFY Bot.
 Expone la función `consultar_conocimiento(pregunta)` requerida por la arquitectura.
 Gestiona la indexación automática y recarga rápida en disco de FAISS.
 """
@@ -23,15 +23,15 @@ def inicializar_rag(forzar_reindexacion: bool = False):
     
     ruta_bin = settings.RUTA_FAISS_INDEX
     ruta_meta = ruta_bin.replace(".bin", "_meta.json")
-    ruta_md = os.path.join(settings.RUTA_CONOCIMIENTO, "informacion_oficial_desa.md")
+    ruta_md = os.path.join(settings.RUTA_CONOCIMIENTO, "informacion_oficial_disafy.md")
 
     if not forzar_reindexacion and _motor.cargar_de_disco(ruta_bin, ruta_meta):
         _inicializado = True
         return
 
-    logger.info("Construyendo índice RAG desde informacion_oficial_desa.md...")
+    logger.info("Construyendo índice RAG desde informacion_oficial_disafy.md...")
     contenido_md = cargar_documento(ruta_md)
-    fragmentos = chunkear_markdown_semantico(contenido_md, fuente="informacion_oficial_desa.md")
+    fragmentos = chunkear_markdown_semantico(contenido_md, fuente="informacion_oficial_disafy.md")
     
     # Extraer textos para generar embeddings
     textos = [f"{item['titulo']}\n{item['texto']}" for item in fragmentos]
@@ -81,7 +81,7 @@ def consultar_conocimiento(pregunta: str, top_k: int = 3) -> Dict[str, Any]:
         }
 
     fragmentos_texto = [r["texto"] for r in resultados]
-    fuentes_unicas = list(set(r.get("fuente", "informacion_oficial_desa.md") for r in resultados))
+    fuentes_unicas = list(set(r.get("fuente", "informacion_oficial_disafy.md") for r in resultados))
 
     return {
         "estado": "ok",

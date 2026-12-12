@@ -1,7 +1,7 @@
 """
-Módulo de Embeddings para DESA Bot.
+Módulo de Embeddings para DISAFY Bot.
 Genera vectores normalizados L2 (dimensión 1536) utilizando text-embedding-3-small de OpenAI.
-Incluye un motor determinista local para desarrollo sin API key o pruebas offline.
+Incluye un motor determinista local para disafyrrollo sin API key o pruebas offline.
 """
 
 import hashlib
@@ -36,7 +36,7 @@ def _generar_embedding_local_deterministico(texto: str, dimension: int = DIMENSI
     """
     Generador de embeddings local determinista basado en hashing de n-gramas y bolsa de palabras.
     Garantiza que fragmentos semánticamente afines (palabras clave compartidas) tengan alta similitud coseno,
-    permitiendo pruebas y desarrollo sin necesidad de conexión activa a OpenAI.
+    permitiendo pruebas y disafyrrollo sin necesidad de conexión activa a OpenAI.
     """
     vec = np.zeros(dimension, dtype=np.float32)
     texto_limpio = _limpiar_texto(texto)

@@ -56,10 +56,10 @@ disafy/
 │   └── web/                  # Adaptador para el widget web flotante
 │
 ├── negocio/                  # Configuración específica por negocio
-│   └── desa/
+│   └── disafy/
 │       ├── datos_negocio.py  # Datos canónicos (horarios, teléfonos, tarifas e identidad DISAFY)
 │       └── conocimiento/     # Markdown con la verdad oficial para el RAG
-│           └── informacion_oficial_desa.md
+│           └── informacion_oficial_disafy.md
 │
 ├── orquestador/              # Lógica central del flujo conversacional
 ├── persistencia/             # Base de datos SQLite en modo WAL (Fase 2)

@@ -1,8 +1,8 @@
 #!/bin/bash
-# Script de despliegue automático para DESA Bot en Oracle Cloud (ARM aarch64 / Ubuntu)
+# Script de despliegue automático para DISAFY Bot en Oracle Cloud (ARM aarch64 / Ubuntu)
 set -e
 
-echo "=== Desplegando DESA Bot en Producción ==="
+echo "=== Desplegando DISAFY Bot en Producción ==="
 
 # 1. Detener contenedor antiguo de auratech-bot si está ocupando el puerto 8000
 echo "Verificando contenedores previos en el puerto 8000..."
@@ -10,9 +10,9 @@ docker stop auratech-bot 2>/dev/null || true
 docker rm auratech-bot 2>/dev/null || true
 
 # 2. Crear directorios persistentes
-mkdir -p data negocio/desa/conocimiento
+mkdir -p data negocio/disafy/conocimiento
 
-# 3. Si no existe .env en desa-bot pero existe en auratech-bot, copiarlo
+# 3. Si no existe .env en disafy-bot pero existe en auratech-bot, copiarlo
 if [ ! -f .env ] && [ -f ../auratech-bot/.env ]; then
     echo "Importando .env desde ../auratech-bot/.env..."
     cp ../auratech-bot/.env .env
@@ -31,7 +31,7 @@ if [ -f /etc/caddy/Caddyfile ] && ! grep -q "handle /health\*" /etc/caddy/Caddyf
 fi
 
 # 5. Construir y levantar contenedores con Docker Compose
-echo "Construyendo y arrancando desa_bot_api..."
+echo "Construyendo y arrancando disafy_bot_api..."
 docker compose down 2>/dev/null || true
 docker compose build --no-cache
 docker compose up -d

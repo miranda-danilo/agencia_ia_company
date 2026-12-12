@@ -25,12 +25,12 @@
       "permanent": true
     },
     {
-      "source": "/disa-web(.*)",
+      "source": "/disafy-web(.*)",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/desa-web(.*)",
+      "source": "/disafy-web(.*)",
       "destination": "/",
       "permanent": true
     },

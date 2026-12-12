@@ -20,7 +20,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Crear directorio de datos persistente (para SQLite y FAISS)
-RUN mkdir -p /data /app/negocio/desa/conocimiento
+RUN mkdir -p /data /app/negocio/disafy/conocimiento
 
 # Copiar el código fuente de la aplicación
 COPY config.py logger.py main.py ./

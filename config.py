@@ -1,5 +1,5 @@
 """
-Configuración global centralizada para DISA Bot.
+Configuración global centralizada para DISAFY Bot.
 Lee y valida variables de entorno mediante Pydantic Settings.
 Soporta proveedores: OpenAI, Google Gemini (AI Studio), Groq, OpenRouter.
 """
@@ -15,9 +15,9 @@ class Settings(BaseSettings):
     APP_DEBUG: bool = True
     HOST: str = "0.0.0.0"
     PORT: int = 8000
-    SECRET_KEY: str = "desa-dev-secret-key-2026"
+    SECRET_KEY: str = "disafy-dev-secret-key-2026"
 
-    NEGOCIO_ACTIVO: str = "desa"
+    NEGOCIO_ACTIVO: str = "disafy"
 
     # Proveedor de IA (openai | gemini | groq)
     LLM_PROVIDER: str = "gemini"
@@ -33,12 +33,12 @@ class Settings(BaseSettings):
     CORS_ORIGINS: Union[str, List[str]] = ["*"]
 
     # RAG y Rutas
-    RUTA_CONOCIMIENTO: str = "negocio/desa/conocimiento"
-    RUTA_FAISS_INDEX: str = "negocio/desa/conocimiento/faiss_index.bin"
+    RUTA_CONOCIMIENTO: str = "negocio/disafy/conocimiento"
+    RUTA_FAISS_INDEX: str = "negocio/disafy/conocimiento/faiss_index.bin"
     UMBRAL_SIMILITUD_RAG: float = 0.19
 
     # Base de datos (Fase 2)
-    DATABASE_URL: str = "sqlite:///data/desa_bot.db"
+    DATABASE_URL: str = "sqlite:///data/disafy_bot.db"
 
     model_config = SettingsConfigDict(
         env_file=".env",

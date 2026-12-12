@@ -1,5 +1,5 @@
 """
-Núcleo del Orquestador Conversacional para DESA Bot.
+Núcleo del Orquestador Conversacional para DISAFY Bot.
 Implementa el contrato canónico procesar_mensaje(canal, id_usuario, texto),
 la inyección forzada del RAG y la validación matemática de cifras.
 """
@@ -89,7 +89,7 @@ def _es_saludo_o_apertura(texto: str) -> bool:
 
 def _generar_respuesta_local_mock(consulta: str, fragmentos: List[str]) -> str:
     """
-    Generador de respuestas local para desarrollo offline o pruebas unitarias sin conexión.
+    Generador de respuestas local para disafyrrollo offline o pruebas unitarias sin conexión.
     Mantiene tono humano, empático y comercial sin inventar cifras.
     """
     consulta_l = consulta.lower()
@@ -98,7 +98,7 @@ def _generar_respuesta_local_mock(consulta: str, fragmentos: List[str]) -> str:
         # Preguntas fuera de tema
         if any(w in consulta_l for w in ["tractor", "pizza", "futbol", "zapatos", "fotosintesis"]):
             return (
-                "En DESA — Tecnología e Innovación nos especializamos en desarrollo web (Landing Pages, Webs Corporativas, "
+                "En DISAFY — Tecnología e Innovación nos especializamos en disafyrrollo web (Landing Pages, Webs Corporativas, "
                 "Tiendas E-commerce) y Agentes de Inteligencia Artificial para WhatsApp y Web. "
                 "No disponemos de información sobre ese tema específico. Si deseas cotizar un proyecto o "
                 "analizar cómo optimizar los canales de tu negocio, con gusto podemos agendar un diagnóstico gratuito de 30 minutos "
@@ -106,14 +106,14 @@ def _generar_respuesta_local_mock(consulta: str, fragmentos: List[str]) -> str:
             )
         # Saludos y aperturas casuales
         return (
-            "¡Hola! Qué gusto saludarte. Soy el Asistente Oficial de DESA — Tecnología e Innovación. "
+            "¡Hola! Qué gusto saludarte. Soy el Asistente Oficial de DISAFY — Tecnología e Innovación. "
             "Desarrollamos sitios web de alto impacto y agentes de IA integrada para potenciar las ventas y atención de tu negocio. "
             "¿En qué te podemos colaborar hoy? Puedes consultarme sobre nuestros planes, precios o agendar un diagnóstico gratuito de 30 minutos."
         )
 
     fragmento_principal = fragmentos[0]
     return (
-        f"Con base en nuestra información oficial en DESA:\n\n"
+        f"Con base en nuestra información oficial en DISAFY:\n\n"
         f"{fragmento_principal}\n\n"
         f"Si deseas un análisis detallado para tu caso particular, podemos coordinar un diagnóstico gratuito de 30 minutos "
         f"o puedes contactar directamente a uno de nuestros agentes al +593 98 146 2870."
@@ -179,7 +179,7 @@ async def procesar_mensaje(
 
     if not texto_saneado:
         return {
-            "texto": "¡Hola! ¿En qué te podemos colaborar hoy respecto a sitios web o agentes de IA de DESA?",
+            "texto": "¡Hola! ¿En qué te podemos colaborar hoy respecto a sitios web o agentes de IA de DISAFY?",
             "botones": [],
             "enlaces": [],
             "id_sesion": id_usuario
@@ -192,8 +192,8 @@ async def procesar_mensaje(
         # 3. Detección de intentos de manipulación (Anti-Jailbreak)
         if _detectar_intento_manipulacion(texto_saneado):
             respuesta_segura = (
-                "Como asistente oficial de DESA — Tecnología e Innovación, mi función es orientarte "
-                "con absoluta transparencia sobre nuestros servicios de desarrollo web y agentes de IA. "
+                "Como asistente oficial de DISAFY — Tecnología e Innovación, mi función es orientarte "
+                "con absoluta transparencia sobre nuestros servicios de disafyrrollo web y agentes de IA. "
                 "¿Te gustaría conocer nuestros planes o agendar un diagnóstico gratuito de 30 minutos?"
             )
             return {
@@ -222,8 +222,8 @@ async def procesar_mensaje(
             "diagnóstico gratis": "Qué incluye el diagnóstico gratuito y cómo lo solicito",
             "diagnostico gratuito": "Qué incluye el diagnóstico gratuito y cómo lo solicito",
             "diagnóstico gratuito": "Qué incluye el diagnóstico gratuito y cómo lo solicito",
-            "precios": "Cuáles son los precios de desarrollo web y bots de WhatsApp",
-            "tarifas": "Cuáles son las tarifas de desarrollo web y bots de WhatsApp",
+            "precios": "Cuáles son los precios de disafyrrollo web y bots de WhatsApp",
+            "tarifas": "Cuáles son las tarifas de disafyrrollo web y bots de WhatsApp",
             "contacto": "Cuál es el canal de contacto con uno de sus agentes y horario de atención",
             "telefono": "Cuál es el número de teléfono de atención al cliente",
         }
@@ -232,7 +232,7 @@ async def procesar_mensaje(
         elif any(w in texto_l for w in ["planes", "precios", "tarifas", "costos", "cuanto cuesta", "cuánto cuesta"]) and any(w in texto_l for w in ["whatsapp", "bot", "agente"]):
             texto_para_busqueda = "Servicio Bots de WhatsApp WhatsApp AI Plan Esencial Plan Profesional precios"
         elif any(w in texto_l for w in ["menu", "menú", "servicios", "opciones", "qué ofrecen", "que ofrecen", "todos los planes"]):
-            texto_para_busqueda = "Servicios oficiales DESA Desarrollo Web y Bots de WhatsApp planes y precios"
+            texto_para_busqueda = "Servicios oficiales DISAFY Desarrollo Web y Bots de WhatsApp planes y precios"
         elif texto_l in mapa_intenciones:
             texto_para_busqueda = mapa_intenciones[texto_l]
 

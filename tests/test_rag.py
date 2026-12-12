@@ -1,6 +1,6 @@
 """
 Suite de Pruebas Canónicas para el Módulo RAG.
-Evalúa las 10 preguntas oficiales de DESA verificando la recuperación de fragmentos con cifras exactas
+Evalúa las 10 preguntas oficiales de DISAFY verificando la recuperación de fragmentos con cifras exactas
 y valida que preguntas fuera de tema devuelvan 'sin_resultados'.
 """
 

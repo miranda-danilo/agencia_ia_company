@@ -9,5 +9,5 @@ def test_health_endpoint():
     assert response.status_code == 200
     data = response.json()
     assert data["status"] == "ok"
-    assert "DESA" in data["negocio"]
+    assert data["negocio"] == "DISAFY"
     assert "zona_horaria" in data

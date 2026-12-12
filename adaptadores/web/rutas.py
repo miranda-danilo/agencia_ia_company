@@ -1,5 +1,5 @@
 """
-Adaptador Web para DESA Bot.
+Adaptador Web para DISAFY Bot.
 Expone el endpoint POST /api/chat que conecta el widget de la página web
 con el Orquestador y el RAG bajo el contrato estructurado.
 """

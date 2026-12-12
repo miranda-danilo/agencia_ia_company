@@ -47,7 +47,7 @@ class JSONFormatter(logging.Formatter):
         return json.dumps(log_entry, ensure_ascii=False)
 
 
-def setup_logger(name: str = "desa_bot", level: int = logging.INFO) -> logging.Logger:
+def setup_logger(name: str = "disafy_bot", level: int = logging.INFO) -> logging.Logger:
     logger = logging.getLogger(name)
     logger.setLevel(level)
     if not logger.handlers:

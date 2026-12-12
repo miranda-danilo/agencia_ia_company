@@ -1,5 +1,5 @@
 """
-Punto de entrada principal FastAPI para DISA AI Bot.
+Punto de entrada principal FastAPI para DISAFY AI Bot.
 """
 
 import sys
@@ -26,7 +26,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from adaptadores.web.rutas import router as web_router
 from config import settings
 from logger import logger
-from negocio.desa.datos_negocio import DATOS_NEGOCIO
+from negocio.disafy.datos_negocio import DATOS_NEGOCIO
 
 
 @asynccontextmanager
@@ -68,7 +68,7 @@ app.add_middleware(
 # Montar routers de adaptadores
 app.include_router(web_router)
 
-# Servir frontend estático en desarrollo local
+# Servir frontend estático en disafyrrollo local
 if os.path.isdir("assets"):
     app.mount("/assets", StaticFiles(directory="assets"), name="assets")
 
