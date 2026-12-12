@@ -2,7 +2,7 @@
   {
     "id": 1,
     "titulo": "Tabla Completa de Tarifas y Plazos Oficiales DESA",
-    "texto": "# Información Oficial y Tabla Canónica — DESA Tecnología e Innovación\n*Última actualización: 2026-09-30*\n*Fuente de la verdad única para la web, el módulo RAG y el bot conversacional.*\n\n---",
+    "texto": "# Información Oficial y Tabla Canónica — DISAFY Tecnología e Innovación\n*Última actualización: 2026-09-30*\n*Fuente de la verdad única para la web, el módulo RAG y el bot conversacional.*\n\n---",
     "fuente": "informacion_oficial_desa.md"
   },
   {
@@ -68,7 +68,7 @@
   {
     "id": 12,
     "titulo": "2. Política de Mensualidades y Mantenimiento",
-    "texto": "## 2. Política de Mensualidades y Mantenimiento\n\n* **Por qué el Plan de $49 NO tiene mensualidad:** El asistente nativo de Meta se aloja directamente en los servidores de WhatsApp Business, por lo que no consume infraestructura en la nube de DESA. Incluye configuración inicial, carga de catálogo y 15 días de garantía. Ajustes posteriores tras la garantía se cotizan puntualmente ($15 USD) o migrando al Plan Esencial.\n* **Por qué los Planes Esencial ($79) y Profesional ($119) SÍ tienen mensualidad obligatoria:**  \n  Estos agentes operan sobre servidores en la nube 24/7 dedicados, consumen modelos de lenguaje avanzados vía API, procesan flujos autónomos y requieren monitoreo continuo, copias de seguridad y calibración mensual de respuestas.\n* **Transparencia:** La mensualidad es obligatoria para garantizar la disponibilidad continua y soporte técnico de los agentes integrados. Sin contratos forzosos de permanencia: el cliente puede cancelar con 15 días de anticipación.\n\n---",
+    "texto": "## 2. Política de Mensualidades y Mantenimiento\n\n* **Por qué el Plan de $49 NO tiene mensualidad:** El asistente nativo de Meta se aloja directamente en los servidores de WhatsApp Business, por lo que no consume infraestructura en la nube de DISAFY. Incluye configuración inicial, carga de catálogo y 15 días de garantía. Ajustes posteriores tras la garantía se cotizan puntualmente ($15 USD) o migrando al Plan Esencial.\n* **Por qué los Planes Esencial ($79) y Profesional ($119) SÍ tienen mensualidad obligatoria:**  \n  Estos agentes operan sobre servidores en la nube 24/7 dedicados, consumen modelos de lenguaje avanzados vía API, procesan flujos autónomos y requieren monitoreo continuo, copias de seguridad y calibración mensual de respuestas.\n* **Transparencia:** La mensualidad es obligatoria para garantizar la disponibilidad continua y soporte técnico de los agentes integrados. Sin contratos forzosos de permanencia: el cliente puede cancelar con 15 días de anticipación.\n\n---",
     "fuente": "informacion_oficial_desa.md"
   },
   {
@@ -85,14 +85,14 @@
   },
   {
     "id": 15,
-    "titulo": "5. Lo que DESA NO Hace",
-    "texto": "## 5. Lo que DESA NO Hace\n\n* **NO** hacemos spam masivo ni envío de mensajes no solicitados en frío por WhatsApp (cuidamos tu número contra bloqueos de Meta).\n* **NO** vendemos bases de datos de números ni de correos electrónicos.\n* **NO** cobramos comisiones porcentuales sobre las ventas de tu tienda virtual o clientes captados por el bot.\n* **NO** iniciamos ningún proyecto sin propuesta formal por escrito con alcance y precio cerrado.\n\n---",
+    "titulo": "5. Lo que DISAFY NO Hace",
+    "texto": "## 5. Lo que DISAFY NO Hace\n\n* **NO** hacemos spam masivo ni envío de mensajes no solicitados en frío por WhatsApp (cuidamos tu número contra bloqueos de Meta).\n* **NO** vendemos bases de datos de números ni de correos electrónicos.\n* **NO** cobramos comisiones porcentuales sobre las ventas de tu tienda virtual o clientes captados por el bot.\n* **NO** iniciamos ningún proyecto sin propuesta formal por escrito con alcance y precio cerrado.\n\n---",
     "fuente": "informacion_oficial_desa.md"
   },
   {
     "id": 16,
     "titulo": "6. Canales de Contacto y Horarios",
-    "texto": "## 6. Canales de Contacto y Horarios\n\n* **Razón Social:** DESA — Tecnología e Innovación.\n* **Ubicación:** Ecuador (Manabí / Manta), operando proyectos a nivel nacional y regional.\n* **Horario de atención humana:** Lunes a Sábado de 09:00 a 18:00 (Zona Horaria Ecuador: `America/Guayaquil`).\n* **Horario del Agente de IA:** 24 horas al día, 7 días a la semana, los 365 días del año.\n* **Atención directa WhatsApp humano:**  \n  - +593 98 146 2870 (Atención directa con uno de nuestros agentes)\n* **Correo de contacto:** `contacto@desa.ec`.\n\n---",
+    "texto": "## 6. Canales de Contacto y Horarios\n\n* **Razón Social:** DISAFY — Tecnología e Innovación.\n* **Ubicación:** Ecuador (Manabí / Manta), operando proyectos a nivel nacional y regional.\n* **Horario de atención humana:** Lunes a Sábado de 09:00 a 18:00 (Zona Horaria Ecuador: `America/Guayaquil`).\n* **Horario del Agente de IA:** 24 horas al día, 7 días a la semana, los 365 días del año.\n* **Atención directa WhatsApp humano:**  \n  - +593 98 146 2870 (Atención directa con uno de nuestros agentes)\n* **Correo de contacto:** `contacto@disafy.com`.\n\n---",
     "fuente": "informacion_oficial_desa.md"
   },
   {
@@ -151,8 +151,8 @@
   },
   {
     "id": 26,
-    "titulo": "FAQ: ¿Cómo puedo agendar una cita o hablar con una persona de DESA?",
-    "texto": "10. **¿Cómo puedo agendar una cita o hablar con una persona de DESA?**\n    * *Respuesta oficial:* Puedes agendar directamente tu diagnóstico gratis de 30 minutos con nuestro agente aquí mismo, o si prefieres hablar de inmediato con nuestro equipo humano, puedes escribirnos por WhatsApp al +593 98 146 2870 o al +593 97 889 5693 de lunes a sábado de 09:00 a 18:00.",
+    "titulo": "FAQ: ¿Cómo puedo agendar una cita o hablar con una persona de DISAFY?",
+    "texto": "10. **¿Cómo puedo agendar una cita o hablar con una persona de DISAFY?**\n    * *Respuesta oficial:* Puedes agendar directamente tu diagnóstico gratis de 30 minutos con nuestro agente aquí mismo, o si prefieres hablar de inmediato con nuestro equipo humano, puedes escribirnos por WhatsApp al +593 98 146 2870 o al +593 97 889 5693 de lunes a sábado de 09:00 a 18:00.",
     "fuente": "informacion_oficial_desa.md"
   }
 ]
