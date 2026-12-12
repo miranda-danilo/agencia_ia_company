@@ -1,0 +1,6 @@
+# Proxy inverso para la API del bot
+/api/*  https://empresapatito.duckdns.org/api/:splat  200
+
+# Redirecciones para Cloudflare Pages
+/disafy-web.html  /  301
+/disafy-web       /  301

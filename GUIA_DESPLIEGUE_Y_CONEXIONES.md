@@ -14,8 +14,8 @@ Netlify añade el banner *"Powered by Netlify"* en su plan gratuito. Las dos mej
   1. Ve a [dash.cloudflare.com](https://dash.cloudflare.com/) y crea tu cuenta gratuita.
   2. En el menú lateral izquierdo, haz clic en **Workers y Pages** > **Crear aplicación** > Pestaña **Pages**.
   3. Tienes dos métodos:
-     - **Vía Git (Automático):** Conecta tu repositorio de GitHub. Elige la rama `main` y en *Build output directory* pon `./` (la raíz donde está `index.html`). Cada vez que hagas `git push`, se actualiza sola.
-     - **Subida Directa (Sin Git):** Elige **Cargar recursos directos** (*Upload assets*). Arrastra la carpeta de tu proyecto (con `index.html`, imágenes y estilos) y haz clic en **Deploy site**.
+     - **Vía Git (Automático):** Conecta tu repositorio de GitHub y configura un directorio de salida que contenga únicamente los archivos estáticos del frontend. No uses la raíz del repositorio como salida: también contiene el código y la configuración del backend.
+     - **Subida Directa (Sin Git):** Elige **Cargar recursos directos** (*Upload assets*) y sube únicamente los archivos públicos del frontend (`index.html`, páginas legales, `assets/`, iconos, `_headers` y `_redirects`). No subas el repositorio completo.
   4. ¡Listo! Tendrás una URL inmediata `https://disafy-web.pages.dev` y puedes conectarle tu propio dominio (ej. `disafy.ec`) con SSL gratis en 1 clic.
 
 ### Opción B: Vercel
