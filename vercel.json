@@ -1,20 +1,9 @@
 {
   "version": 2,
+  "framework": null,
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    {
-      "source": "/politica-de-privacidad",
-      "destination": "/politica-de-privacidad.html"
-    },
-    {
-      "source": "/politica-de-cookies",
-      "destination": "/politica-de-cookies.html"
-    },
-    {
-      "source": "/terminos-y-condiciones",
-      "destination": "/terminos-y-condiciones.html"
-    },
     {
       "source": "/api/(.*)",
       "destination": "https://empresapatito.duckdns.org/api/$1"

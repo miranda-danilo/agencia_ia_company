@@ -29,15 +29,38 @@ def test_cors_restringe_origenes_no_configurados():
     assert "access-control-allow-origin" not in response.headers
 
 
-def test_vercel_reescribe_las_paginas_legales_sin_extension():
+def test_vercel_publica_paginas_legales_con_urls_limpias():
     vercel_config = json.loads(
         (Path(__file__).resolve().parents[1] / "vercel.json").read_text(encoding="utf-8")
     )
-    rewrites = {
-        regla["source"]: regla["destination"]
-        for regla in vercel_config["rewrites"]
+    root = Path(__file__).resolve().parents[1]
+    rewrites = {regla["source"]: regla["destination"] for regla in vercel_config["rewrites"]}
+    redirects = {regla["source"]: regla["destination"] for regla in vercel_config["redirects"]}
+    header_values = {
+        header["key"]: header["value"]
+        for rule in vercel_config["headers"]
+        for header in rule["headers"]
     }
 
-    assert rewrites["/politica-de-privacidad"] == "/politica-de-privacidad.html"
-    assert rewrites["/politica-de-cookies"] == "/politica-de-cookies.html"
-    assert rewrites["/terminos-y-condiciones"] == "/terminos-y-condiciones.html"
+    assert vercel_config["framework"] is None
+    assert vercel_config["cleanUrls"] is True
+    assert "/api/(.*)" in rewrites
+    assert rewrites["/api/(.*)"] == "https://empresapatito.duckdns.org/api/$1"
+    assert not {
+        "/politica-de-privacidad",
+        "/politica-de-cookies",
+        "/terminos-y-condiciones",
+    }.intersection(rewrites)
+    assert redirects["/privacidad"] == "/politica-de-privacidad"
+    assert redirects["/cookies"] == "/politica-de-cookies"
+    assert redirects["/terminos"] == "/terminos-y-condiciones"
+    assert header_values["X-Content-Type-Options"] == "nosniff"
+    assert header_values["X-Frame-Options"] == "DENY"
+    assert all(
+        (root / pagina).is_file()
+        for pagina in (
+            "terminos-y-condiciones.html",
+            "politica-de-privacidad.html",
+            "politica-de-cookies.html",
+        )
+    )
