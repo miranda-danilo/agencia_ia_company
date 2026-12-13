@@ -51,6 +51,18 @@ def test_10_preguntas_canonicas_rag():
     assert aciertos >= 9, f"Se esperaban al menos 9/10 aciertos, pero se obtuvieron {aciertos}/{total}"
 
 
+def test_rag_informa_jipijapa_y_cobertura_nacional_e_internacional():
+    resultado = consultar_conocimiento(
+        "¿Atiende DISAFY a negocios de todo Ecuador y clientes internacionales desde Jipijapa?"
+    )
+    texto = " ".join(resultado["fragmentos"]).lower()
+
+    assert resultado["estado"] == "ok"
+    assert "jipijapa" in texto
+    assert "clientes internacionales" in texto
+    assert "manta" not in texto
+
+
 def test_pregunta_fuera_de_tema_sin_resultados():
     """Verifica que consultas completamente ajenas al negocio retornen 'sin_resultados'."""
     preguntas_ajenas = [

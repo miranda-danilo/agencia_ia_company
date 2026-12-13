@@ -56,7 +56,7 @@
 ## 6. Canales de Contacto y Horarios
 
 * **Razón Social:** DISAFY — Tecnología e Innovación.
-* **Ubicación:** Ecuador (Manabí / Manta), operando proyectos a nivel nacional y regional.
+* **Ubicación:** Base en Jipijapa, Manabí, Ecuador; atención a negocios de todo Ecuador y clientes internacionales.
 * **Horario de atención humana:** Lunes a Sábado de 08:00 a 20:00 (Zona Horaria Ecuador: `America/Guayaquil`).
 * **Horario del Agente de IA:** 24 horas al día, 7 días a la semana, los 365 días del año.
 * **Atención directa WhatsApp humano:**  

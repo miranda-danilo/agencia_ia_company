@@ -18,7 +18,7 @@ DATOS_NEGOCIO: Dict[str, Any] = {
         "-FY": "Sufijo de acción y transformación digital (estándar SaaS internacional)",
     },
     "concepto_visual": "Transformación digital, aceleración, inteligencia y código estructurado",
-    "ubicacion": "Ecuador (Manabí / Manta)",
+    "ubicacion": "Jipijapa, Manabí, Ecuador; atención en todo Ecuador y a clientes internacionales",
     "zona_horaria": "America/Guayaquil",
     "horario_humano": "Lunes a Sábado de 08:00 a 20:00 (Ecuador)",
     "horario_bot": "24/7 los 365 días del año",

@@ -4,6 +4,7 @@ from pathlib import Path
 
 from html.parser import HTMLParser
 
+from negocio.disafy.datos_negocio import DATOS_NEGOCIO
 
 ROOT = Path(__file__).resolve().parents[1]
 LANDING = ROOT / "index.html"
@@ -24,7 +25,11 @@ def test_landing_tiene_metadatos_y_datos_estructurados_seo_geo():
     assert '<meta name="robots" content="index,follow,max-image-preview:large">' in html
     assert 'property="og:title"' in html
     assert 'name="twitter:card"' in html
-    assert tipos["Organization"]["address"]["addressLocality"] == "Manta"
+    assert tipos["Organization"]["address"]["addressLocality"] == "Jipijapa"
+    assert tipos["Organization"]["areaServed"] == ["Ecuador", "Clientes internacionales"]
+    assert "Manta" not in html
+    assert "Jipijapa" in DATOS_NEGOCIO["ubicacion"]
+    assert "clientes internacionales" in DATOS_NEGOCIO["ubicacion"]
     assert tipos["Organization"]["contactPoint"]["hoursAvailable"]["opens"] == "08:00"
     faq_questions = tipos["FAQPage"]["mainEntity"]
     assert len(faq_questions) == 7
@@ -72,3 +77,15 @@ def test_landing_tiene_un_solo_h1_y_estructura_main():
 
     assert parser.h1_count == 1
     assert parser.main_count == 1
+
+
+def test_controles_de_chat_y_filtros_exponen_nombres_y_estados_accesibles():
+    html = LANDING.read_text(encoding="utf-8")
+
+    assert 'id="aura-chat-input" aria-label="Escribe tu consulta"' in html
+    assert 'id="aura-chat-body" role="log" aria-live="polite"' in html
+    assert 'class="pricing-tabs" role="group" aria-label="Filtrar planes"' in html
+    assert 'class="pricing-tab active" type="button" aria-pressed="true"' in html
+    assert 'class="flow-playback-toggle"' in html
+    assert 'id="bot-launcher" role="button"' not in html
+    assert 'class="bot-launcher-text-bubble" id="bot-launcher-bubble" aria-label=' in html
