@@ -89,7 +89,7 @@ def _es_saludo_o_apertura(texto: str) -> bool:
 
 def _generar_respuesta_local_mock(consulta: str, fragmentos: List[str]) -> str:
     """
-    Generador de respuestas local para disafyrrollo offline o pruebas unitarias sin conexión.
+    Generador de respuestas local para desarrollo offline o pruebas unitarias sin conexión.
     Mantiene tono humano, empático y comercial sin inventar cifras.
     """
     consulta_l = consulta.lower()
@@ -98,7 +98,7 @@ def _generar_respuesta_local_mock(consulta: str, fragmentos: List[str]) -> str:
         # Preguntas fuera de tema
         if any(w in consulta_l for w in ["tractor", "pizza", "futbol", "zapatos", "fotosintesis"]):
             return (
-                "En DISAFY — Tecnología e Innovación nos especializamos en disafyrrollo web (Landing Pages, Webs Corporativas, "
+                "En DISAFY — Tecnología e Innovación nos especializamos en desarrollo web (Landing Pages, Webs Corporativas, "
                 "Tiendas E-commerce) y Agentes de Inteligencia Artificial para WhatsApp y Web. "
                 "No disponemos de información sobre ese tema específico. Si deseas cotizar un proyecto o "
                 "analizar cómo optimizar los canales de tu negocio, con gusto podemos agendar un diagnóstico gratuito de 30 minutos "
@@ -193,7 +193,7 @@ async def procesar_mensaje(
         if _detectar_intento_manipulacion(texto_saneado):
             respuesta_segura = (
                 "Como asistente oficial de DISAFY — Tecnología e Innovación, mi función es orientarte "
-                "con absoluta transparencia sobre nuestros servicios de disafyrrollo web y agentes de IA. "
+                "con absoluta transparencia sobre nuestros servicios de desarrollo web y agentes de IA. "
                 "¿Te gustaría conocer nuestros planes o agendar un diagnóstico gratuito de 30 minutos?"
             )
             return {
@@ -222,8 +222,8 @@ async def procesar_mensaje(
             "diagnóstico gratis": "Qué incluye el diagnóstico gratuito y cómo lo solicito",
             "diagnostico gratuito": "Qué incluye el diagnóstico gratuito y cómo lo solicito",
             "diagnóstico gratuito": "Qué incluye el diagnóstico gratuito y cómo lo solicito",
-            "precios": "Cuáles son los precios de disafyrrollo web y bots de WhatsApp",
-            "tarifas": "Cuáles son las tarifas de disafyrrollo web y bots de WhatsApp",
+            "precios": "Cuáles son los precios de desarrollo web y bots de WhatsApp",
+            "tarifas": "Cuáles son las tarifas de desarrollo web y bots de WhatsApp",
             "contacto": "Cuál es el canal de contacto con uno de sus agentes y horario de atención",
             "telefono": "Cuál es el número de teléfono de atención al cliente",
         }

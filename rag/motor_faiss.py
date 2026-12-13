@@ -30,7 +30,12 @@ class MotorFAISS:
         self.metadatos = fragmentos
         logger.info(f"Índice FAISS construido exitosamente con {self.indice.ntotal} fragmentos.")
 
-    def guardar_en_disco(self, ruta_bin: str, ruta_meta: str):
+    def guardar_en_disco(
+        self,
+        ruta_bin: str,
+        ruta_meta: str,
+        firma_embeddings: str = "local-hash:1536",
+    ):
         """Guarda el índice FAISS en formato binario y los metadatos en JSON."""
         dir_bin = os.path.dirname(ruta_bin)
         if dir_bin and not os.path.exists(dir_bin):
@@ -38,18 +43,43 @@ class MotorFAISS:
 
         faiss.write_index(self.indice, ruta_bin)
         with open(ruta_meta, "w", encoding="utf-8") as f:
-            json.dump(self.metadatos, f, ensure_ascii=False, indent=2)
+            json.dump(
+                {
+                    "firma_embeddings": firma_embeddings,
+                    "fragmentos": self.metadatos,
+                },
+                f,
+                ensure_ascii=False,
+                indent=2,
+            )
         logger.info(f"Índice guardado en disco: {ruta_bin} y {ruta_meta}")
 
-    def cargar_de_disco(self, ruta_bin: str, ruta_meta: str) -> bool:
+    def cargar_de_disco(
+        self,
+        ruta_bin: str,
+        ruta_meta: str,
+        firma_embeddings: str = "local-hash:1536",
+    ) -> bool:
         """Carga el índice binario y metadatos desde disco si existen."""
         if not os.path.exists(ruta_bin) or not os.path.exists(ruta_meta):
             return False
 
         try:
-            self.indice = faiss.read_index(ruta_bin)
             with open(ruta_meta, "r", encoding="utf-8") as f:
-                self.metadatos = json.load(f)
+                contenido_meta = json.load(f)
+            if not isinstance(contenido_meta, dict):
+                return False
+            if contenido_meta.get("firma_embeddings") != firma_embeddings:
+                return False
+            metadatos = contenido_meta.get("fragmentos")
+
+            if not isinstance(metadatos, list):
+                return False
+            indice = faiss.read_index(ruta_bin)
+            if indice.d != self.dimension:
+                return False
+            self.indice = indice
+            self.metadatos = metadatos
             logger.info(f"Índice FAISS cargado desde disco ({self.indice.ntotal} vectores).")
             return True
         except Exception as e:

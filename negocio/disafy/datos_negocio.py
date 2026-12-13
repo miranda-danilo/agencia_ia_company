@@ -20,7 +20,7 @@ DATOS_NEGOCIO: Dict[str, Any] = {
     "concepto_visual": "Transformación digital, aceleración, inteligencia y código estructurado",
     "ubicacion": "Ecuador (Manabí / Manta)",
     "zona_horaria": "America/Guayaquil",
-    "horario_humano": "Lunes a Sábado de 09:00 a 18:00 (Ecuador)",
+    "horario_humano": "Lunes a Sábado de 08:00 a 20:00 (Ecuador)",
     "horario_bot": "24/7 los 365 días del año",
     "duracion_diagnostico_minutos": 30,
     "correo_contacto": "contacto@disafy.com",
@@ -92,5 +92,5 @@ DATOS_NEGOCIO: Dict[str, Any] = {
             "ahorro_usd": 29,
         },
     },
-    "garantia_soporte_dias": 30,
+    "garantia_soporte_dias": 15,
 }

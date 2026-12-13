@@ -30,23 +30,22 @@ Netlify añade el banner *"Powered by Netlify"* en su plan gratuito. Las dos mej
 
 ## 2. Cómo Poner en Marcha el Backend en tu Servidor Oracle Cloud (`disafy-bot`)
 
-Tu servidor oficial es tu instancia **Oracle Cloud (OCI)** con IP fija y tu dominio configurado en **DuckDNS** (`empresapatito.duckdns.org`).
+Configura un servidor propio y guarda su dirección, usuario SSH y ubicación de la llave privada únicamente en tu gestor de secretos o equipo local, no en este repositorio público.
 
-### A. Datos Exactos de Conexión de tu Servidor
-- **IP Pública Oracle:** `150.136.211.198`
-- **Usuario SSH:** `ubuntu`
-- **Ruta de tu Llave Privada en tu PC:** `C:\Users\Jere\Downloads\ssh-key-2026-08-30.key`
-- **Dominio / SSL Activo:** `https://empresapatito.duckdns.org`
-- **Endpoint del Chat Web:** `https://empresapatito.duckdns.org/api/chat`
-- **Endpoint Webhook WhatsApp:** `https://empresapatito.duckdns.org/api/whatsapp/webhook`
+### A. Datos de Conexión del Servidor
+- **IP o nombre del servidor:** configúralo en el entorno local, no en el repositorio.
+- **Usuario SSH y ruta de la llave privada:** consérvalos de forma privada.
+- **Dominio / SSL:** `https://<TU_DOMINIO_API>`
+- **Endpoint del Chat Web:** `https://<TU_DOMINIO_API>/api/chat`
+- **Endpoint Webhook WhatsApp:** `https://<TU_DOMINIO_API>/api/whatsapp/webhook`
 
 ---
 
 ### B. Comando Exacto para Conectarte por SSH
-Abre tu terminal de PowerShell o CMD en Windows y pega directamente este comando:
+Abre una terminal y sustituye los valores de ejemplo por los datos de tu servidor:
 
 ```bash
-ssh -i "C:\Users\Jere\Downloads\ssh-key-2026-08-30.key" -o StrictHostKeyChecking=no ubuntu@150.136.211.198
+ssh -i "<RUTA_LOCAL_DE_TU_LLAVE_PRIVADA>" <USUARIO_SSH>@<IP_O_HOST_DEL_SERVIDOR>
 ```
 
 ---
@@ -65,9 +64,9 @@ Una vez conectado dentro de tu servidor Oracle:
    git pull origin main
    ```
 
-   *(Alternativa sin Git: si prefieres subir la carpeta actualizada directamente desde tu Windows, corre este comando desde otra terminal de PowerShell en tu PC:)*
+   *(Alternativa sin Git: sustituye los valores y ejecuta el comando desde otra terminal local.)*
    ```bash
-   scp -i "C:\Users\Jere\Downloads\ssh-key-2026-08-30.key" -r "c:\Users\Jere\Desktop\website-bot prueba\disafy-bot\orchestrator" "c:\Users\Jere\Desktop\website-bot prueba\disafy-bot\rag_core" ubuntu@150.136.211.198:~/disafy-bot/
+   scp -i "<RUTA_LOCAL_DE_TU_LLAVE_PRIVADA>" -r <CARPETA_LOCAL_DEL_PROYECTO> <USUARIO_SSH>@<IP_O_HOST_DEL_SERVIDOR>:~/disafy-bot/
    ```
 
 3. **Reiniciar el servicio para que tome el nuevo flujo inteligente:**
@@ -88,11 +87,11 @@ Una vez conectado dentro de tu servidor Oracle:
 
 4. **Verificar el estado del bot:**
    ```bash
-   curl http://localhost:8000/api/health
+   curl http://localhost:8000/health
    ```
    O desde tu navegador en cualquier lugar:
    ```
-   https://empresapatito.duckdns.org/api/health
+   https://<TU_DOMINIO_API>/health
    ```
    *(Responderá `{"status":"ok", ...}` confirmando que está 100% operativo).*
 
@@ -108,9 +107,13 @@ Para que el bot no use solo las reglas programadas sino IA generativa avanzada q
 4. Pega tu clave en `disafy-bot/.env`:
    ```env
    LLM_PROVIDER=gemini
-   GEMINI_API_KEY=AIzaSyTuClaveDeGoogleAqui...
+   LLM_MODEL=gemini-2.5-flash
+   GEMINI_EMBEDDING_MODEL=gemini-embedding-001
+   GEMINI_API_KEY=<TU_CLAVE_PRIVADA_DE_GEMINI>
    ```
 5. Reinicia el servidor. Ahora tu bot responderá con comprensión conversacional profunda.
+
+Configura `CORS_ORIGINS` con los dominios exactos de tu web, separados por comas; no uses `*`. El endpoint `/api/chat` limita a 20 solicitudes por minuto y por IP dentro de cada proceso de la API.
 
 ---
 
@@ -119,7 +122,7 @@ Para que el bot no use solo las reglas programadas sino IA generativa avanzada q
 Tu bot ya cuenta con el adaptador listo en `channels/whatsapp_adapter.py`.
 
 ### Pasos en Meta for Developers:
-1. Entra a [developers.facebook.com](https://developers.facebook.com/) y crea una cuenta de disafyrrollador.
+1. Entra a [developers.facebook.com](https://developers.facebook.com/) y crea una cuenta de desarrollador.
 2. Haz clic en **Mis Apps** > **Crear App** > Tipo: **Otro** > Selecciona **Negocios**.
 3. En el panel de productos de la app, busca **WhatsApp** y haz clic en **Configurar**.
 4. Meta te asignará:
@@ -128,9 +131,9 @@ Tu bot ya cuenta con el adaptador listo en `channels/whatsapp_adapter.py`.
    - Un **Token temporal** (luego puedes generar uno permanente en *Usuarios del sistema*).
 5. Coloca estos datos en tu `disafy-bot/.env`:
    ```env
-   WHATSAPP_PHONE_NUMBER_ID=1092837465...
-   WHATSAPP_TOKEN=EAAG...
-   WHATSAPP_VERIFY_TOKEN=disafy_secret_token_2026
+   WHATSAPP_PHONE_NUMBER_ID=<ID_DE_TU_NUMERO>
+   WHATSAPP_TOKEN=<TOKEN_PRIVADO_DE_META>
+   WHATSAPP_VERIFY_TOKEN=<TOKEN_ALEATORIO_CONFIGURADO_POR_TI>
    ```
 6. **Configurar el Webhook en Meta:**
    - En el menú lateral de WhatsApp en Meta, ve a **Configuración** > **Webhook**.

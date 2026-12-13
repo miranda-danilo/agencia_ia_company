@@ -3,6 +3,7 @@ Pruebas para el Adaptador Web (POST /api/chat).
 """
 
 from fastapi.testclient import TestClient
+import adaptadores.web.rutas as rutas
 from main import app
 
 client = TestClient(app)
@@ -48,3 +49,29 @@ def test_endpoint_chat_web_validacion_largo_maximo():
     }
     response = client.post("/api/chat", json=payload)
     assert response.status_code == 422
+
+
+def test_endpoint_chat_web_limita_solicitudes_por_cliente(monkeypatch):
+    async def respuesta_falsa(**kwargs):
+        return {"texto": "Respuesta de prueba", "botones": [], "enlaces": []}
+
+    monkeypatch.setattr(rutas, "_MAX_SOLICITUDES_CHAT_POR_VENTANA", 1)
+    monkeypatch.setattr(rutas, "_solicitudes_chat", {})
+    monkeypatch.setattr(rutas, "procesar_mensaje", respuesta_falsa)
+
+    payload = {"mensaje": "Hola"}
+    assert client.post("/api/chat", json=payload).status_code == 200
+    response = client.post("/api/chat", json=payload)
+    assert response.status_code == 429
+
+
+def test_endpoint_chat_web_error_muestra_un_solo_telefono(monkeypatch):
+    async def respuesta_fallida(**kwargs):
+        raise RuntimeError("error de prueba")
+
+    monkeypatch.setattr(rutas, "procesar_mensaje", respuesta_fallida)
+    response = client.post("/api/chat", json={"mensaje": "Hola"})
+
+    assert response.status_code == 200
+    assert "+593 98 146 2870" in response.json()["texto"]
+    assert "+593 97 889 5693" not in response.json()["texto"]

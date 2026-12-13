@@ -5,6 +5,8 @@ con el Orquestador y el RAG bajo el contrato estructurado.
 """
 
 import uuid
+import time
+from threading import Lock
 from typing import Any, Dict, List, Optional
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
@@ -13,6 +15,46 @@ from logger import logger
 from orquestador.nucleo import procesar_mensaje
 
 router = APIRouter(prefix="/api", tags=["Chat Web"])
+
+_VENTANA_RATE_LIMIT_SEGUNDOS = 60
+_MAX_SOLICITUDES_CHAT_POR_VENTANA = 20
+_MAX_CLIENTES_RATE_LIMIT = 10_000
+_solicitudes_chat: Dict[str, tuple[float, int]] = {}
+_rate_limit_lock = Lock()
+
+
+def _verificar_limite_chat(request: Request) -> None:
+    ahora = time.monotonic()
+    cliente = (
+        request.headers.get("x-vercel-forwarded-for")
+        or request.headers.get("x-real-ip")
+        or (request.client.host if request.client else "unknown")
+    ).split(",")[0].strip()
+
+    with _rate_limit_lock:
+        if cliente not in _solicitudes_chat and len(_solicitudes_chat) >= _MAX_CLIENTES_RATE_LIMIT:
+            limite = ahora - _VENTANA_RATE_LIMIT_SEGUNDOS
+            for ip, (inicio_cliente, _) in list(_solicitudes_chat.items()):
+                if inicio_cliente < limite:
+                    del _solicitudes_chat[ip]
+            if len(_solicitudes_chat) >= _MAX_CLIENTES_RATE_LIMIT:
+                raise HTTPException(
+                    status_code=429,
+                    detail="Demasiadas solicitudes. Inténtalo de nuevo en un minuto.",
+                )
+
+        inicio, cantidad = _solicitudes_chat.get(cliente, (ahora, 0))
+        if ahora - inicio >= _VENTANA_RATE_LIMIT_SEGUNDOS:
+            inicio, cantidad = ahora, 0
+        if cantidad >= _MAX_SOLICITUDES_CHAT_POR_VENTANA:
+            raise HTTPException(status_code=429, detail="Demasiadas solicitudes. Inténtalo de nuevo en un minuto.")
+
+        _solicitudes_chat[cliente] = (inicio, cantidad + 1)
+        if len(_solicitudes_chat) > _MAX_CLIENTES_RATE_LIMIT:
+            limite = ahora - _VENTANA_RATE_LIMIT_SEGUNDOS
+            for ip, (inicio_cliente, _) in list(_solicitudes_chat.items()):
+                if inicio_cliente < limite:
+                    del _solicitudes_chat[ip]
 
 
 class PeticionChat(BaseModel):
@@ -33,6 +75,8 @@ async def endpoint_chat_web(peticion: PeticionChat, request: Request) -> Respues
     Endpoint principal para el widget web flotante.
     Genera id_sesion seguro con UUID4 si no se proporciona uno válido.
     """
+    _verificar_limite_chat(request)
+
     # 1. Asignar o validar UUID4 de sesión
     id_sesion = peticion.id_sesion
     if not id_sesion or len(id_sesion) < 8:
@@ -67,7 +111,7 @@ async def endpoint_chat_web(peticion: PeticionChat, request: Request) -> Respues
             texto=(
                 "En este momento presentamos una breve intermitencia técnica en el asistente. "
                 "Para asesorarte de inmediato, puedes escribirnos directamente por WhatsApp "
-                "a Danilo (+593 98 146 2870) o Jeremy (+593 97 889 5693)."
+                "a uno de nuestros agentes al +593 98 146 2870."
             ),
             botones=[],
             enlaces=[{

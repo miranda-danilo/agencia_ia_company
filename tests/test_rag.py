@@ -5,6 +5,8 @@ y valida que preguntas fuera de tema devuelvan 'sin_resultados'.
 """
 
 import pytest
+from types import SimpleNamespace
+import rag.embeddings as embeddings
 from rag.servicio import consultar_conocimiento, inicializar_rag
 
 
@@ -24,7 +26,7 @@ PREGUNTAS_CANONICAS = [
     ("¿Ofrecen alguna garantía después de entregar el proyecto?", "garantía"),
     ("¿Puedo pagar con tarjeta de crédito o en cuotas?", "PayPhone"),
     ("¿Hacen envíos masivos de mensajes por WhatsApp a listas de contactos?", "NO"),
-    ("¿Cuál es el horario de atención para hablar con una persona del equipo?", "09:00 a 18:00"),
+    ("¿Cuál es el horario de atención para hablar con una persona del equipo?", "08:00 a 20:00"),
     ("¿Tienen algún combo o descuento si contrato la web y el bot juntos?", "149"),
 ]
 
@@ -63,3 +65,31 @@ def test_pregunta_fuera_de_tema_sin_resultados():
             f"La pregunta ajena '{p}' no debió devolver resultados. Puntaje: {resultado['puntaje_similitud']}"
         )
         assert len(resultado["fragmentos"]) == 0
+
+
+def test_embeddings_usa_api_de_gemini_si_es_el_proveedor_configurado(monkeypatch):
+    class ClienteGeminiFalso:
+        class Models:
+            def embed_content(self, *, model, contents, config):
+                assert model == "gemini-embedding-001"
+                assert contents == ["consulta de prueba"]
+                assert config.output_dimensionality == embeddings.DIMENSION_EMBEDDINGS
+                return SimpleNamespace(
+                    embeddings=[
+                        SimpleNamespace(
+                            values=[1.0] + [0.0] * (embeddings.DIMENSION_EMBEDDINGS - 1)
+                        )
+                    ]
+                )
+
+        models = Models()
+
+    monkeypatch.setattr(embeddings.settings, "LLM_PROVIDER", "gemini")
+    monkeypatch.setattr(embeddings.settings, "GEMINI_API_KEY", "test-gemini-key")
+    monkeypatch.setattr(embeddings.genai, "Client", lambda api_key: ClienteGeminiFalso())
+
+    generador = embeddings.GeneradorEmbeddings()
+    vector = generador.generar("consulta de prueba")
+    assert vector.shape == (embeddings.DIMENSION_EMBEDDINGS,)
+    assert vector[0] == 1
+    assert generador.firma.startswith("gemini:")

@@ -1,7 +1,7 @@
 """
 Módulo de Embeddings para DISAFY Bot.
 Genera vectores normalizados L2 (dimensión 1536) utilizando text-embedding-3-small de OpenAI.
-Incluye un motor determinista local para disafyrrollo sin API key o pruebas offline.
+Incluye un motor determinista local para desarrollo sin API key o pruebas offline.
 """
 
 import hashlib
@@ -10,6 +10,8 @@ import unicodedata
 from typing import List
 import numpy as np
 from openai import OpenAI
+from google import genai
+from google.genai import types
 
 from config import settings
 from logger import logger
@@ -36,7 +38,7 @@ def _generar_embedding_local_deterministico(texto: str, dimension: int = DIMENSI
     """
     Generador de embeddings local determinista basado en hashing de n-gramas y bolsa de palabras.
     Garantiza que fragmentos semánticamente afines (palabras clave compartidas) tengan alta similitud coseno,
-    permitiendo pruebas y disafyrrollo sin necesidad de conexión activa a OpenAI.
+    permitiendo pruebas y desarrollo sin necesidad de conexión activa al proveedor de IA.
     """
     vec = np.zeros(dimension, dtype=np.float32)
     texto_limpio = _limpiar_texto(texto)
@@ -64,16 +66,28 @@ class GeneradorEmbeddings:
     """Clase unificada para generación de embeddings por API o fallback local."""
 
     def __init__(self):
-        self.api_key = settings.OPENAI_API_KEY
-        self.modelo = settings.EMBEDDING_MODEL
-        # Solo intentar llamar a OpenAI si es una key real que empiece con sk- y no sea mock
-        self.usar_api = bool(
-            self.api_key and 
-            self.api_key.startswith("sk-") and
-            not self.api_key.startswith("sk-tu-") and
-            self.api_key not in ("mock-key-for-local-dev", "mock-dev-key")
+        proveedor = settings.LLM_PROVIDER.lower()
+        self.api_key = settings.get_api_key()
+        self.modelo = (
+            settings.GEMINI_EMBEDDING_MODEL
+            if proveedor == "gemini"
+            else settings.EMBEDDING_MODEL
         )
-        self.client = OpenAI(api_key=self.api_key) if self.usar_api else None
+        self.usar_gemini = bool(proveedor == "gemini" and self.api_key)
+        self.usar_openai = bool(
+            proveedor == "openai"
+            and self.api_key
+            and self.api_key.startswith("sk-")
+            and self.api_key not in ("mock-key-for-local-dev", "mock-dev-key")
+        )
+        self.google_client = genai.Client(api_key=self.api_key) if self.usar_gemini else None
+        self.client = OpenAI(api_key=self.api_key) if self.usar_openai else None
+        if self.usar_gemini:
+            self.firma = f"gemini:{self.modelo}:{DIMENSION_EMBEDDINGS}"
+        elif self.usar_openai:
+            self.firma = f"openai:{self.modelo}:{DIMENSION_EMBEDDINGS}"
+        else:
+            self.firma = f"local-hash:{DIMENSION_EMBEDDINGS}"
 
     def generar(self, texto: str) -> np.ndarray:
         """Genera el embedding normalizado para un solo texto."""
@@ -84,9 +98,28 @@ class GeneradorEmbeddings:
         if not textos:
             return np.empty((0, DIMENSION_EMBEDDINGS), dtype=np.float32)
 
-        if self.usar_api and self.client:
+        if self.usar_gemini and self.google_client:
             try:
-                textos_limpios = [t.replace("\n", " ") for t in textos]
+                textos_limpios = [texto.replace("\n", " ") for texto in textos]
+                respuesta = self.google_client.models.embed_content(
+                    model=self.modelo,
+                    contents=textos_limpios,
+                    config=types.EmbedContentConfig(
+                        output_dimensionality=DIMENSION_EMBEDDINGS
+                    ),
+                )
+                vectores = [item.values for item in respuesta.embeddings]
+                arr = np.asarray(vectores, dtype=np.float32)
+                normas = np.linalg.norm(arr, axis=1, keepdims=True)
+                normas[normas == 0] = 1.0
+                return arr / normas
+            except Exception as e:
+                logger.error(f"Error con API de Gemini para embeddings: {e}")
+                raise
+
+        if self.usar_openai and self.client:
+            try:
+                textos_limpios = [texto.replace("\n", " ") for texto in textos]
                 respuesta = self.client.embeddings.create(
                     input=textos_limpios,
                     model=self.modelo
@@ -97,7 +130,8 @@ class GeneradorEmbeddings:
                 normas[normas == 0] = 1.0
                 return arr / normas
             except Exception as e:
-                logger.warning(f"Error con API de OpenAI para embeddings: {e}. Usando generador local.")
+                logger.error(f"Error con API de OpenAI para embeddings: {e}")
+                raise
 
         # Fallback local determinista
         vectores_locales = [_generar_embedding_local_deterministico(t) for t in textos]

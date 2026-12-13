@@ -57,7 +57,7 @@
 
 * **Razón Social:** DISAFY — Tecnología e Innovación.
 * **Ubicación:** Ecuador (Manabí / Manta), operando proyectos a nivel nacional y regional.
-* **Horario de atención humana:** Lunes a Sábado de 09:00 a 18:00 (Zona Horaria Ecuador: `America/Guayaquil`).
+* **Horario de atención humana:** Lunes a Sábado de 08:00 a 20:00 (Zona Horaria Ecuador: `America/Guayaquil`).
 * **Horario del Agente de IA:** 24 horas al día, 7 días a la semana, los 365 días del año.
 * **Atención directa WhatsApp humano:**  
   - +593 98 146 2870 (Atención directa con uno de nuestros agentes)
@@ -95,4 +95,4 @@
    * *Respuesta oficial:* Sí, contamos con el Combo Todo-en-Uno por $149 USD, que incluye una Landing Page Profesional ($99) y un Agente de IA Plan Esencial ($79), ahorrando $29 USD respecto a la contratación individual.
 
 10. **¿Cómo puedo agendar una cita o hablar con una persona de DISAFY?**
-    * *Respuesta oficial:* Puedes agendar directamente tu diagnóstico gratis de 30 minutos con nuestro agente aquí mismo, o si prefieres hablar de inmediato con nuestro equipo humano, puedes escribirnos por WhatsApp al +593 98 146 2870 o al +593 97 889 5693 de lunes a sábado de 09:00 a 18:00.
+    * *Respuesta oficial:* Puedes agendar directamente tu diagnóstico gratis de 30 minutos con nuestro agente aquí mismo, o si prefieres hablar de inmediato con nuestro equipo humano, puedes escribirnos por WhatsApp al +593 98 146 2870 de lunes a sábado de 08:00 a 20:00.

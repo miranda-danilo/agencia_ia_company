@@ -60,15 +60,15 @@ app.add_middleware(PNAMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.get_cors_origins_list(),
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type"],
 )
 
 # Montar routers de adaptadores
 app.include_router(web_router)
 
-# Servir frontend estático en disafyrrollo local
+# Servir frontend estático en desarrollo local
 if os.path.isdir("assets"):
     app.mount("/assets", StaticFiles(directory="assets"), name="assets")
 
