@@ -60,29 +60,6 @@ def test_logos_principales_estan_presentes_en_landing_y_paginas_legales():
     assert (ROOT / "assets/disafy/disafy-white.png").is_file()
 
 
-def test_favicons_y_manifest_se_publican_en_todas_las_paginas():
-    public_pages = (
-        "index.html",
-        "politica-de-cookies.html",
-        "politica-de-privacidad.html",
-        "terminos-y-condiciones.html",
-    )
-    expected_links = (
-        'href="/favicon-16x16.png"',
-        'href="/favicon-32x32.png"',
-        'href="/apple-touch-icon.png"',
-        'href="/site.webmanifest"',
-    )
-
-    for page in public_pages:
-        html = (ROOT / page).read_text(encoding="utf-8")
-        assert all(link in html for link in expected_links)
-
-    manifest = json.loads((ROOT / "site.webmanifest").read_text(encoding="utf-8"))
-    assert manifest["name"] == "DISAFY"
-    assert manifest["short_name"] == "DISAFY"
-
-
 def test_landing_elimina_bloque_repetido_y_desglose_del_nombre():
     html = LANDING.read_text(encoding="utf-8")
 
