@@ -50,12 +50,37 @@ def test_logos_principales_estan_presentes_en_landing_y_paginas_legales():
         (ROOT / page).read_text(encoding="utf-8") for page in public_pages
     )
 
-    assert "assets/disafy/disafy-transparente.png" in combined_html
-    assert "assets/disafy/disafy-blanco.png" in combined_html
+    assert "assets/disafy/disafy-origin.png" in combined_html
+    assert "assets/disafy/disafy-white.png" in combined_html
+    assert "assets/disafy/disafy-transparente.png" not in combined_html
+    assert "assets/disafy/disafy-blanco.png" not in combined_html
     assert "assets/disafy/disafy-icon.png" not in combined_html
     assert "assets/disafy/disafy-icon-white.png" not in combined_html
-    assert (ROOT / "assets/disafy/disafy-transparente.png").is_file()
-    assert (ROOT / "assets/disafy/disafy-blanco.png").is_file()
+    assert (ROOT / "assets/disafy/disafy-origin.png").is_file()
+    assert (ROOT / "assets/disafy/disafy-white.png").is_file()
+
+
+def test_favicons_y_manifest_se_publican_en_todas_las_paginas():
+    public_pages = (
+        "index.html",
+        "politica-de-cookies.html",
+        "politica-de-privacidad.html",
+        "terminos-y-condiciones.html",
+    )
+    expected_links = (
+        'href="/favicon-16x16.png"',
+        'href="/favicon-32x32.png"',
+        'href="/apple-touch-icon.png"',
+        'href="/site.webmanifest"',
+    )
+
+    for page in public_pages:
+        html = (ROOT / page).read_text(encoding="utf-8")
+        assert all(link in html for link in expected_links)
+
+    manifest = json.loads((ROOT / "site.webmanifest").read_text(encoding="utf-8"))
+    assert manifest["name"] == "DISAFY"
+    assert manifest["short_name"] == "DISAFY"
 
 
 def test_landing_elimina_bloque_repetido_y_desglose_del_nombre():
