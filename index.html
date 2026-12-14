@@ -17,7 +17,7 @@
 <meta property="og:title" content="Diseño Web y Agentes de IA en Jipijapa y Ecuador | DISAFY">
 <meta property="og:description" content="Con base en Jipijapa, atendemos negocios de todo Ecuador y clientes internacionales con desarrollo web y agentes de IA. Diagnóstico gratuito.">
 <meta property="og:url" content="https://disafy.pages.dev/">
-<meta property="og:image" content="https://disafy.pages.dev/assets/videos/demo-landing.webp">
+<meta property="og:image" content="https://disafy.pages.dev/assets/disafy/disafy-origin.png">
 <meta property="og:image:type" content="image/webp">
 <meta property="og:image:width" content="800">
 <meta property="og:image:height" content="450">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Diseño Web y Agentes de IA en Jipijapa y Ecuador | DISAFY">
 <meta name="twitter:description" content="Desde Jipijapa, atendemos negocios de todo Ecuador y clientes internacionales. Diagnóstico gratuito y propuesta clara.">
-<meta name="twitter:image" content="https://disafy.pages.dev/assets/videos/demo-landing.webp">
+<meta name="twitter:image" content="https://disafy.pages.dev/assets/disafy/disafy-origin.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -3074,6 +3074,9 @@
     background: #08090a;
     transition: transform 0.4s var(--ease-out);
   }
+  .demo-agent-video {
+    object-fit: contain;
+  }
   .demo-card:hover .demo-media-el {
     transform: scale(1.025);
   }
@@ -3586,7 +3589,18 @@
             <span class="demo-frame-badge">Demostración en Video</span>
           </div>
           <div class="demo-media-wrapper">
-            <img src="assets/videos/demo-bot.webp" alt="Demostración real en video del Bot de WhatsApp con Inteligencia Artificial" class="demo-media-el" loading="lazy">
+            <video
+              class="demo-media-el demo-agent-video"
+              muted
+              loop
+              autoplay
+              playsinline
+              preload="metadata"
+              controls
+              aria-label="Demostración real del agente de inteligencia artificial para WhatsApp">
+              <source src="assets/videos/disafy-video-agente.mp4" type="video/mp4">
+              Tu navegador no admite la reproducción de video.
+            </video>
             <div class="demo-live-badge">
               <span class="demo-live-badge-dot"></span>
               <span>Demo en Vivo</span>
@@ -3642,7 +3656,18 @@
             <span class="demo-frame-badge">Demostración en Video</span>
           </div>
           <div class="demo-media-wrapper">
-            <img src="assets/videos/demo-landing.webp" alt="Demostración real en video de Landing Page interactiva de alta conversión" class="demo-media-el" loading="lazy">
+            <video
+              class="demo-media-el"
+              muted
+              loop
+              autoplay
+              playsinline
+              preload="metadata"
+              controls
+              aria-label="Demostración real de la página web Académico Soluciones">
+              <source src="assets/videos/disafy-video-web.mp4" type="video/mp4">
+              Tu navegador no admite la reproducción de video.
+            </video>
             <div class="demo-live-badge">
               <span class="demo-live-badge-dot"></span>
               <span>Demo en Vivo</span>

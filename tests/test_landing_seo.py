@@ -60,6 +60,17 @@ def test_logos_principales_estan_presentes_en_landing_y_paginas_legales():
     assert (ROOT / "assets/disafy/disafy-white.png").is_file()
 
 
+def test_demos_reproducen_los_videos_mp4_actuales():
+    html = LANDING.read_text(encoding="utf-8")
+
+    assert 'src="assets/videos/disafy-video-agente.mp4"' in html
+    assert 'src="assets/videos/disafy-video-web.mp4"' in html
+    assert "demo-bot.webp" not in html
+    assert "demo-landing.webp" not in html
+    assert (ROOT / "assets/videos/disafy-video-agente.mp4").is_file()
+    assert (ROOT / "assets/videos/disafy-video-web.mp4").is_file()
+
+
 def test_landing_elimina_bloque_repetido_y_desglose_del_nombre():
     html = LANDING.read_text(encoding="utf-8")
 
