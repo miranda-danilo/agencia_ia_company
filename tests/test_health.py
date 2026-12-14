@@ -1,8 +1,8 @@
-import json
 from pathlib import Path
 
 from fastapi.testclient import TestClient
 from main import app
+from scripts.build_pages import build_pages
 
 client = TestClient(app)
 
@@ -29,33 +29,35 @@ def test_cors_restringe_origenes_no_configurados():
     assert "access-control-allow-origin" not in response.headers
 
 
-def test_vercel_publica_paginas_legales_con_urls_limpias():
-    vercel_config = json.loads(
-        (Path(__file__).resolve().parents[1] / "vercel.json").read_text(encoding="utf-8")
+def test_cors_permite_origen_cloudflare_pages():
+    response = client.options(
+        "/api/chat",
+        headers={
+            "Origin": "https://disafy.pages.dev",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type",
+        },
     )
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "https://disafy.pages.dev"
+
+
+def test_cloudflare_pages_publica_paginas_legales_y_reenvia_api():
     root = Path(__file__).resolve().parents[1]
-    rewrites = {regla["source"]: regla["destination"] for regla in vercel_config["rewrites"]}
-    redirects = {regla["source"]: regla["destination"] for regla in vercel_config["redirects"]}
-    header_values = {
-        header["key"]: header["value"]
-        for rule in vercel_config["headers"]
-        for header in rule["headers"]
+    redirects = {
+        fields[0]: fields[1:]
+        for line in (root / "_redirects").read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.lstrip().startswith("#")
+        for fields in [line.split()]
     }
 
-    assert vercel_config["framework"] is None
-    assert vercel_config["cleanUrls"] is True
-    assert "/api/(.*)" in rewrites
-    assert rewrites["/api/(.*)"] == "https://empresapatito.duckdns.org/api/$1"
-    assert not {
-        "/politica-de-privacidad",
-        "/politica-de-cookies",
-        "/terminos-y-condiciones",
-    }.intersection(rewrites)
-    assert redirects["/privacidad"] == "/politica-de-privacidad"
-    assert redirects["/cookies"] == "/politica-de-cookies"
-    assert redirects["/terminos"] == "/terminos-y-condiciones"
-    assert header_values["X-Content-Type-Options"] == "nosniff"
-    assert header_values["X-Frame-Options"] == "DENY"
+    assert redirects["/api/*"] == ["https://empresapatito.duckdns.org/api/:splat", "200"]
+    assert redirects["/privacidad"] == ["/politica-de-privacidad", "301"]
+    assert redirects["/cookies"] == ["/politica-de-cookies", "301"]
+    assert redirects["/terminos"] == ["/terminos-y-condiciones", "301"]
+    headers = (root / "_headers").read_text(encoding="utf-8")
+    assert "X-Content-Type-Options: nosniff" in headers
+    assert "X-Frame-Options: SAMEORIGIN" in headers
     assert all(
         (root / pagina).is_file()
         for pagina in (
@@ -64,3 +66,16 @@ def test_vercel_publica_paginas_legales_con_urls_limpias():
             "politica-de-cookies.html",
         )
     )
+
+
+def test_build_de_pages_solo_incluye_archivos_publicos(tmp_path):
+    output_dir = tmp_path / "dist"
+    build_pages(output_dir)
+
+    assert (output_dir / "index.html").is_file()
+    assert (output_dir / "_redirects").is_file()
+    assert (output_dir / "_headers").is_file()
+    assert (output_dir / "assets/videos/demo-landing.webp").is_file()
+    assert not (output_dir / "main.py").exists()
+    assert not (output_dir / "requirements.txt").exists()
+    assert not (output_dir / "tests").exists()

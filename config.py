@@ -32,7 +32,7 @@ class Settings(BaseSettings):
 
     # CORS
     CORS_ORIGINS: Union[str, List[str]] = [
-        "https://disafy.vercel.app",
+        "https://disafy.pages.dev",
         "https://disafy.com",
     ]
 

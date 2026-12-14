@@ -1,6 +1,7 @@
 import json
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from html.parser import HTMLParser
 
@@ -21,7 +22,9 @@ def test_landing_tiene_metadatos_y_datos_estructurados_seo_geo():
     schema = json.loads(json_ld.group(1))
     tipos = {item["@type"]: item for item in schema["@graph"]}
 
-    assert '<link rel="canonical" href="https://disafy.vercel.app/">' in html
+    canonical_match = re.search(r'<link rel="canonical" href="(https://[^"]+)">', html)
+    assert canonical_match is not None
+    assert canonical_match.group(1) == "https://disafy.pages.dev/"
     assert '<meta name="robots" content="index,follow,max-image-preview:large">' in html
     assert 'property="og:title"' in html
     assert 'name="twitter:card"' in html
@@ -34,6 +37,25 @@ def test_landing_tiene_metadatos_y_datos_estructurados_seo_geo():
     faq_questions = tipos["FAQPage"]["mainEntity"]
     assert len(faq_questions) == 7
     assert all(f'<span>{question["name"]}</span>' in html for question in faq_questions)
+
+
+def test_logos_principales_estan_presentes_en_landing_y_paginas_legales():
+    public_pages = (
+        "index.html",
+        "politica-de-cookies.html",
+        "politica-de-privacidad.html",
+        "terminos-y-condiciones.html",
+    )
+    combined_html = "\n".join(
+        (ROOT / page).read_text(encoding="utf-8") for page in public_pages
+    )
+
+    assert "assets/disafy/disafy-transparente.png" in combined_html
+    assert "assets/disafy/disafy-blanco.png" in combined_html
+    assert "assets/disafy/disafy-icon.png" not in combined_html
+    assert "assets/disafy/disafy-icon-white.png" not in combined_html
+    assert (ROOT / "assets/disafy/disafy-transparente.png").is_file()
+    assert (ROOT / "assets/disafy/disafy-blanco.png").is_file()
 
 
 def test_landing_elimina_bloque_repetido_y_desglose_del_nombre():
@@ -54,9 +76,14 @@ def test_sitemap_y_robots_publican_rutas_indexables():
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
 
-    assert "https://disafy.vercel.app/" in sitemap
-    assert "https://disafy.vercel.app/politica-de-privacidad" in sitemap
-    assert "Sitemap: https://disafy.vercel.app/sitemap.xml" in robots
+    sitemap_urls = re.findall(r"<loc>(https://[^<]+)</loc>", sitemap)
+    sitemap_origin = urlsplit(sitemap_urls[0]).netloc
+    assert sitemap_origin == "disafy.pages.dev"
+    assert urlsplit(sitemap_urls[0]).path == "/"
+    assert f"https://{sitemap_origin}/politica-de-privacidad" in sitemap_urls
+    assert f"https://{sitemap_origin}/politica-de-cookies" in sitemap_urls
+    assert f"https://{sitemap_origin}/terminos-y-condiciones" in sitemap_urls
+    assert f"Sitemap: https://{sitemap_origin}/sitemap.xml" in robots
 
 
 def test_landing_tiene_un_solo_h1_y_estructura_main():

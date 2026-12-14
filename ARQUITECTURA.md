@@ -17,7 +17,8 @@ Este documento define la identidad, estructura modular, interfaces entre compone
 * **Concepto Visual:** Transformación digital, aceleración, inteligencia y código estructurado.
 
 ### 1.2. Dominio y Canales Oficiales
-* **Dominio Principal (Vercel):** `disafy.vercel.app` (y `disafy.com`).
+* **Dominio temporal:** `disafy.pages.dev` (Cloudflare Pages).
+* **Dominio propio:** `disafy.com` (pendiente de configurar).
 * **Redes Sociales:** `@disafy.ec` (cercanía y presencia comercial local en Ecuador).
 * **Correo Oficial:** `contacto@disafy.com`
 

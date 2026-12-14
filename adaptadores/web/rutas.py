@@ -26,8 +26,7 @@ _rate_limit_lock = Lock()
 def _verificar_limite_chat(request: Request) -> None:
     ahora = time.monotonic()
     cliente = (
-        request.headers.get("x-vercel-forwarded-for")
-        or request.headers.get("x-real-ip")
+        request.headers.get("x-real-ip")
         or (request.client.host if request.client else "unknown")
     ).split(",")[0].strip()
 
